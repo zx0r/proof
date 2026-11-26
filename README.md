@@ -22,11 +22,8 @@
 
 ## Installation
 
-```bash
-brew install --cask zx0r/tap/proof
-```
-
-*(Installs `Proof.app` and registers the background agent via macOS `SMAppService`).*
+> [!NOTE]
+> Homebrew distribution (`brew install --cask zx0r/tap/proof`) is currently in development.
 
 ---
 
