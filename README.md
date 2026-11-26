@@ -9,17 +9,6 @@
 
 ---
 
-## Features
-
-- **Apple Silicon Secure Enclave (SEP)**: Hardware-isolated NIST P-256 (`secp256r1`) key generation and signing via Apple's on-die Secure Processor.
-- **CryptoTokenKit & PIV SmartCards**: First-class support for PIV hardware tokens (YubiKey, Nitrokey) over USB CCID (ISO/IEC 7816).
-- **Drop-in Git Commit Signing**: Native compatibility with Git's `gpg.ssh.program` interface (`-Y sign`) and transparent proxying of verification subcommands to `/usr/bin/ssh-keygen`.
-- **Enforced User Verification (UV)**: Requires biometric Touch ID or PIN entry; eliminates unattended background signing.
-- **Headless Session Guard**: Intercepts inbound remote sessions (`SSH_CONNECTION` / `SSH_CLIENT`) to fail fast, preventing headless terminal deadlocks on Touch ID prompts.
-- **Strict Stream Separation**: POSIX-compliant stream isolation (pure keys and signatures on `stdout`, status and interactive prompts on `stderr`).
-
----
-
 ## Installation
 
 > [!NOTE]
@@ -122,23 +111,6 @@ eval "$(proof env)"
 # fish (~/.config/fish/config.fish)
 proof env --shell fish | source
 ```
-
----
-
-## Architecture & Security Assurance
-
-### Assurance Tiers
-
-| Tier | Isolation Boundary | Key Storage | Private Key Memory Exposure | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tier 1 (Native Silicon)** | Apple SEP / PIV SmartCard | Hardware Keybag / Secure Element | **Zero.** Private key never enters host RAM. | **Current** |
-| **Tier 2 (Post-Quantum)** | Hardware-Wrapped Host Memory | Encrypted at rest via Tier 1 Key | **Ephemeral.** Just-in-time in RAM with `mlock` and `memset_s`. | *Roadmap* |
-
-### Threat Model & Invariants
-
-1. **Host Compromise Resistance**: Tier 1 private keys are physically non-extractable from silicon, even under a compromised `root` account or kernel exploit.
-2. **Mandatory User Verification (UV)**: Cryptographic operations require biometric assertion or physical PIN, as enforced by SEP access control and PIV slot PIN policy.
-3. **Headless Deadlock Guard**: Fails fast on remote SSH sessions (`SSH_CONNECTION` / `SSH_CLIENT`) to prevent deadlocks waiting for an unreachable Touch ID sensor.
 
 ---
 
