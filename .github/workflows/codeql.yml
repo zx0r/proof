@@ -24,6 +24,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Pre-resolve package dependencies
+        # Resolve package graph before CodeQL tracer injection to avoid sandbox-exec posix_spawn errors.
+        run: |
+          sudo softwareupdate --install-rosetta --agree-to-license || true
+          xcrun xcodebuild -resolvePackageDependencies -project Sources/Secretive.xcodeproj -scheme Secretive
+
       - name: Initialize CodeQL for Swift
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
