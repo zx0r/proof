@@ -101,3 +101,6 @@ Sources/Config/OpenSource.xcconfig
 # Build Server Protocol (SourceKit-LSP / xcode-build-server)
 buildServer.json
 .bsp/
+
+# Specifications & Task drafts
+specs/

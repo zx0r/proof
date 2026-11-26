@@ -18,12 +18,29 @@ enum CommandRouter {
             }
         }
 
+        // Fast-path: OpenSSH / Git commit signing bridge (-Y sign, -Y verify, etc.)
+        if args.first == "-Y" || args.contains("-Y") {
+            do {
+                try SignCommand.dispatch(args)
+            } catch {
+                exitWithStringError(error.description, code: .software)
+            }
+            exit(ExitCode.ok.rawValue)
+        }
+
         guard let noun = pos.first else {
             printUsage()
             exit(ExitCode.usage.rawValue)
         }
 
         switch noun {
+        case "sign":
+            do {
+                try SignCommand.dispatch(args)
+            } catch {
+                exitWithStringError(error.description, code: .software)
+            }
+            exit(ExitCode.ok.rawValue)
         case "key":
             await KeyCommands.dispatch(removeFirst(noun, from: args))
         case "cert":
@@ -40,7 +57,7 @@ enum CommandRouter {
         case "--version":
             VersionCommand.run([])
         default:
-            let known = ["key", "cert", "agent", "env", "version", "help"]
+            let known = ["key", "cert", "agent", "env", "version", "sign", "help"]
             if let suggestion = suggest(command: noun, candidates: known) {
                 exitWithStringError("unknown command '\(noun)'. Did you mean '\(suggestion)'?", code: .usage)
             } else {
