@@ -69,6 +69,7 @@ USAGE
 
 COMMANDS
   sign        Sign data using OpenSSH signing format (Git commit signing bridge)
+  verify      Verify an OpenSSH signature against allowed signers
   key         Manage hardware-backed cryptographic keys
   agent       Manage and inspect background SSH agent
   env         Print environment configuration for shell integration
@@ -95,6 +96,7 @@ proof key show <name>               # Display public identity details and finger
 proof key export <name>             # Export public key string (SSHSIG compatible)
 proof key create <name> [options]   # Generate new hardware-isolated key in Secure Enclave
 proof key delete <name> [--force]   # Permanently delete Secure Enclave key (or unlink SmartCard ref)
+proof key attest <name>             # Export hardware attestation certificate chain (SEP / PIV)
 ```
 
 > [!CAUTION]
